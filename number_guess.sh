@@ -16,6 +16,15 @@ else
   echo "Welcome, '$USERNAME'! It looks like this is your first time here."
   $PSQL "INSERT INTO users(username, games_played, best_game) VALUES('$USERNAME', NULL, NULL);"
 
+RANDOM_NUM=$((RANDOM % 1000 + 1))
+
+
+while true; do
+  echo "Guess the secret number between 1 and 1000:"
+  read USER_INPUT
+  if ! [[ $USER_INPUT =~ ^[0-9]+$ ]]
+  then
+    echo "That is not an integer, guess again:"
 
 
 done
