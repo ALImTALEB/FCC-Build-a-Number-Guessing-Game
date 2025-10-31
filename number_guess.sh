@@ -11,7 +11,7 @@ BEST_GAME=$($PSQL "SELECT best_game FROM users WHERE username='$USERNAME'")
 
 if [[ $USERN ]] 
 then
-  echo "Welcome back, '$USERN'! You have played '$GAMES_PLAYED' games, and your best game took '$BEST_GAME' guesses."
+  echo "Welcome back, $USERN! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
   $PSQL "UPDATE users
        SET games_played = games_played + 1
        WHERE username = '$USERNAME';"
