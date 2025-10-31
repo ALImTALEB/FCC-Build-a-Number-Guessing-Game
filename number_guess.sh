@@ -12,14 +12,11 @@ BEST_GAME=$($PSQL "SELECT best_game FROM users WHERE username='$USERNAME'")
 if [[ $USERN ]] 
 then
   echo "Welcome back, $USERN! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses."
-  $PSQL "UPDATE users
-       SET games_played = games_played + 1
-       WHERE username = '$USERNAME';"
 
 elif [[ -z $USERN ]]
   then
-  echo "Welcome, '$USERNAME'! It looks like this is your first time here."
-  $PSQL "INSERT INTO users(username, games_played, best_game) VALUES('$USERNAME', 1, NULL);"
+  echo "Welcome, $USERNAME! It looks like this is your first time here."
+  $PSQL "INSERT INTO users(username, games_played, best_game) VALUES('$USERNAME', 0, null);"
 fi
 
 RANDOM_NUM=$((RANDOM % 1000 + 1))
@@ -50,6 +47,9 @@ while true; do
     if [[ -z $BEST_GAME || $NUMBEROFGUESSES -lt $BEST_GAME ]]; then
       $PSQL "UPDATE users SET best_game = $NUMBEROFGUESSES WHERE username = '$USERNAME';"
     fi
+    $PSQL "UPDATE users
+       SET games_played = games_played + 1
+       WHERE username = '$USERNAME';"
 
     break
   fi
