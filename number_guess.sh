@@ -25,6 +25,10 @@ while true; do
   if ! [[ $USER_INPUT =~ ^[0-9]+$ ]]
   then
     echo "That is not an integer, guess again:"
-
+  else if [[ $USER_INPUT > RANDOM_NUM ]]
+    then
+      echo "It's lower than that, guess again:"
+  else if [[ $USER_INPUT < RANDOM_NUM ]]
+      echo "It's higher than that, guess again:"
 
 done
